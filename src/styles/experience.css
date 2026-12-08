@@ -68,7 +68,7 @@
   font-size: clamp(42px, 6vw, 82px);
   font-weight: 850;
   line-height: 0.98;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.045em;
 }
 
 .experience-heading span {
