@@ -84,7 +84,9 @@
 
 .about-heading span {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent-primary);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.2px var(--accent-primary);
+  font-weight: 500;
 }
 
 /* DESCRIPTION */

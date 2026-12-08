@@ -60,7 +60,9 @@
 
 .interlude-heading span {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent-primary);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.2px var(--accent-primary);
+  font-weight: 500;
 }
 
 /* DESCRIPTION */
@@ -174,9 +176,6 @@
     letter-spacing: -0.045em;
   }
 
-  .interlude-heading span {
-    -webkit-text-stroke: 1px var(--accent-primary);
-  }
 
   .interlude-description {
     margin-top: 24px;
