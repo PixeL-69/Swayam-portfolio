@@ -1,0 +1,65 @@
+
+/* =====================================
+   SWAYAM — ELECTRIC AQUA CUSTOM CURSOR
+===================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Hide default cursor on desktop */
+
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled * {
+    cursor: none !important;
+  }
+
+  /* MAIN CURSOR */
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #00F5FF;
+
+    box-shadow:
+      0 0 8px rgba(0, 245, 255, 0.95),
+      0 0 20px rgba(0, 245, 255, 0.65),
+      0 0 40px rgba(0, 245, 255, 0.3);
+
+    pointer-events: none;
+    z-index: 99999;
+
+    opacity: 0;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s ease;
+
+    will-change: left, top, transform;
+  }
+
+  /* CURSOR VISIBLE */
+
+  .custom-cursor.is-visible {
+    opacity: 1;
+  }
+
+  /* HOVER INTERACTION */
+
+  .custom-cursor.is-hovering {
+    transform: translate(-50%, -50%) scale(2.2);
+
+    box-shadow:
+      0 0 12px rgba(0, 245, 255, 1),
+      0 0 30px rgba(0, 245, 255, 0.8),
+      0 0 55px rgba(0, 245, 255, 0.4);
+  }
+}

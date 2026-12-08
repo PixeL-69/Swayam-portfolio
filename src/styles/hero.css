@@ -1,0 +1,558 @@
+
+/* =========================================
+   SWAYAM — CINEMATIC EDITORIAL HERO
+   Split Layout / Transparent Portrait
+========================================= */
+
+/* 1. MAIN HERO */
+
+.hero {
+  min-height: calc(100svh - 100px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 6% 18px;
+
+  isolation: isolate;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+
+/* 2. ATMOSPHERIC BACKGROUND */
+
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+
+  width: 700px;
+  height: 700px;
+
+  top: 5%;
+  right: -10%;
+
+  background: radial-gradient(
+    circle,
+    rgba(183, 255, 90, 0.12) 0%,
+    rgba(183, 255, 90, 0.035) 40%,
+    transparent 70%
+  );
+
+  filter: blur(55px);
+  pointer-events: none;
+
+  animation: glowFloat 9s ease-in-out infinite alternate;
+}
+
+
+/* EDITORIAL GRID */
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+
+  background-size: 90px 90px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+
+/* BACKGROUND ANIMATION */
+
+@keyframes glowFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-45px, 35px, 0) scale(1.15);
+  }
+}
+
+
+/* 3. TOP INFORMATION */
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.hero-top span:last-child {
+  color: var(--accent-primary);
+}
+
+
+/* 4. MAIN SPLIT LAYOUT */
+
+.hero-layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+
+  align-items: center;
+  gap: 20px;
+
+  min-height: 570px;
+}
+
+
+/* 5. LEFT CONTENT */
+
+.hero-content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+
+  padding: 35px 0;
+}
+
+
+/* INTRO LABEL */
+
+.hero-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+
+  margin-bottom: 25px;
+}
+
+
+/* GLOWING DOT */
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  background: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-primary);
+
+  animation: dotPulse 2s infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--accent-primary);
+  }
+
+  50% {
+    box-shadow: 0 0 22px var(--accent-primary);
+  }
+}
+
+
+/* 6. MAIN TYPOGRAPHY */
+
+.hero-title {
+  font-size: clamp(48px, 6.2vw, 108px);
+  line-height: 0.88;
+
+  font-weight: 900;
+  letter-spacing: -0.075em;
+
+  color: var(--text-primary);
+
+  margin: 0;
+  text-transform: uppercase;
+}
+
+
+/* HEADLINE ANIMATION */
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.hero-line-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+
+/* OUTLINED TEXT */
+
+.hero-outline {
+  color: transparent;
+
+  -webkit-text-stroke: 1.5px var(--accent-primary);
+
+  text-shadow: 0 0 35px rgba(183, 255, 90, 0.08);
+
+  transition: var(--transition-smooth);
+}
+
+.hero-outline:hover {
+  color: var(--accent-primary);
+  text-shadow: 0 0 35px rgba(183, 255, 90, 0.3);
+}
+
+
+/* 7. INTRODUCTION AND CTA */
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.hero-description {
+  max-width: 420px;
+}
+
+.hero-description h2 {
+  color: var(--text-primary);
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+
+.hero-description p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* CTA BUTTON */
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 15px 20px;
+
+  border: 1px solid var(--border-accent);
+  border-radius: 3px;
+
+  color: var(--accent-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  white-space: nowrap;
+
+  transition: var(--transition-smooth);
+}
+
+.hero-cta span {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.hero-cta:hover {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+
+  box-shadow: var(--glow-strong);
+  transform: translateY(-4px);
+}
+
+.hero-cta:hover span {
+  transform: translate(4px, -4px);
+}
+
+
+/* 8. RIGHT SIDE PORTRAIT */
+
+.hero-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Soft glow behind the portrait */
+
+.hero-portrait-glow {
+  position: absolute;
+
+  width: 85%;
+  height: 65%;
+
+  bottom: 5%;
+  left: 8%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(183, 255, 90, 0.13),
+    rgba(183, 255, 90, 0.035) 45%,
+    transparent 75%
+  );
+
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+/* Transparent portrait */
+
+.hero-portrait img {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-width: 115%;
+  max-height: min(76svh, 760px);
+
+  object-fit: contain;
+  object-position: bottom center;
+
+  filter: drop-shadow(0 15px 35px rgba(0,0,0,0.35));
+
+  animation: portraitReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes portraitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* 9. HERO FOOTER */
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  flex-shrink: 0;
+}
+
+
+/* 10. TABLET / SMALL DESKTOP */
+
+@media (max-width: 1100px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    gap: 5px;
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 6.5vw, 78px);
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-portrait img {
+    max-width: 125%;
+    max-height: 68svh;
+  }
+}
+
+
+
+/* =========================================
+   MOBILE — PORTRAIT OPTIMISED
+========================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    padding: 14px 6% 12px;
+  }
+
+  .hero-top {
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding-bottom: 12px;
+  }
+
+  .hero-top span:last-child {
+    display: none;
+  }
+
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    gap: 0;
+  }
+
+  .hero-content {
+    padding: 22px 0 0;
+  }
+
+  .hero-intro {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 9.5vw, 62px);
+    line-height: 0.92;
+    letter-spacing: -0.075em;
+    overflow-wrap: normal;
+  }
+
+  .hero-outline {
+    -webkit-text-stroke: 1px var(--accent-primary);
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .hero-description {
+    max-width: 100%;
+  }
+
+  .hero-description h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+  }
+
+  .hero-description p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .hero-cta {
+    margin-top: 2px;
+    padding: 12px 17px;
+    gap: 25px;
+  }
+
+  /* Portrait */
+  .hero-portrait {
+    height: clamp(280px, 85vw, 390px);
+    width: 100%;
+    margin-top: -5px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .hero-portrait img {
+  height: 125%;
+  width: auto;
+  max-width: 125%;
+  max-height: none;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+  .hero-portrait-glow {
+    width: 90%;
+    height: 65%;
+    bottom: 5%;
+    left: 5%;
+  }
+
+  .hero-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding-top: 10px;
+  }
+
+  .hero-glow {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 11.5vw;
+  }
+
+  .hero-portrait {
+    height: 300px;
+  }
+
+  .hero-cta {
+    padding: 11px 15px;
+    gap: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow,
+  .hero-dot,
+  .hero-portrait img {
+    animation: none;
+  }
+
+  .hero-cta,
+  .hero-outline {
+    transition: none;
+  }
+}
+

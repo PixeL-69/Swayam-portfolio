@@ -1,0 +1,36 @@
+
+/* =================================
+   SWAYAM — GLOBAL ANIMATIONS
+================================= */
+
+/* Neon text glow */
+
+.neon-text {
+  color: var(--accent-primary);
+  text-shadow: 0 0 18px rgba(183, 255, 90, 0.25);
+}
+
+/* Neon hover glow */
+
+.neon-hover {
+  transition: var(--transition-smooth);
+}
+
+.neon-hover:hover {
+  box-shadow: var(--glow-soft);
+  border-color: var(--border-accent);
+}
+
+/* Smooth image hover */
+
+.image-hover {
+  overflow: hidden;
+}
+
+.image-hover img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-hover:hover img {
+  transform: scale(1.04);
+}
